@@ -275,7 +275,10 @@ export function PathwaySection({ level }: { level: Level }) {
               </button>
             ))}
           </div>
-          <MitoMap active={active} onSelect={setActive} level={level} />
+          <div className="map-scroll">
+            <MitoMap active={active} onSelect={setActive} level={level} />
+          </div>
+          <p className="map-swipe">Swipe the map sideways to explore every stage →</p>
           <p className="pathway-caption">
             Stylised cross-section. Cristae increase the surface area of the inner membrane for
             the electron transport chain.

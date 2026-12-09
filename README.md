@@ -31,7 +31,7 @@ The project has no environment variables, database or external API. It is a stat
 | **Mystery challenge** | Six hidden conditions (normal, anaerobic, cyanide, DNP, cold shock and substrate depletion). Students read the four bars against the aerobic baseline and choose a diagnosis. |
 | **Quiz** | Five exam-style multiple-choice questions with explanations; SL and HL questions are mixed. |
 
-The type scale is built on a **22 px root font size**, with Fraunces for display, DM Sans for reading and DM Mono for data. The layout is responsive down to 390 px, and the giraffe credit at the bottom right is Ms. Joyce Ho's logo.
+The type scale is built on a **22 px root font size**, with Fraunces for display, DM Sans for reading and DM Mono for data. The layout is responsive down to 320 px, with a swipeable pathway map on phones, and the giraffe credit at the bottom right is Ms. Joyce Ho's logo.
 
 ## IB C1.2 alignment
 
