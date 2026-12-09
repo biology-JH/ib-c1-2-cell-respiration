@@ -253,7 +253,7 @@ export function PathwaySection({ level }: { level: Level }) {
   return (
     <section className="section pathway-section" id="pathways">
       <SectionHeading
-        index="02"
+        index="01"
         kicker="Pathway map"
         title="Follow the carbon and the electrons."
         blurb="Click a stage in the mitochondrion to see its location, inputs and outputs. HL mode reveals the full biochemistry, including proton pumping and chemiosmosis."

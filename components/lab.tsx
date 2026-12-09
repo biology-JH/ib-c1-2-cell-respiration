@@ -539,6 +539,137 @@ export function LiveChart({ samples }: { samples: Sample[] }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Mechanism spotlight                                                 */
+/* ------------------------------------------------------------------ */
+
+function CyanideIcon() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className="mechanism-svg">
+      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" strokeWidth="2" opacity=".25" />
+      <path
+        d="M14 38c4-12 11-18 18-18s14 6 18 18c-4 9-11 13-18 13s-14-4-18-13Z"
+        fill="currentColor"
+        opacity=".12"
+        stroke="currentColor"
+        strokeWidth="2.2"
+      />
+      <path d="M22 30c3-4 6-5 10-5s7 1 10 5M22 38c3 4 6 5 10 5s7-1 10-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="m20 20 24 24M44 20 20 44" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="32" cy="34" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+function DnpIcon() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className="mechanism-svg">
+      <path d="M8 24h48M8 40h48" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity=".55" />
+      <path d="M32 9v12M32 43v12" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M20 18c0 8 8 8 8 14s-8 6-8 14M44 18c0 8-8 8-8 14s8 6 8 14" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M14 49c3-4 6-4 9 0M41 49c3-4 6-4 9 0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="3.4" fill="currentColor" />
+    </svg>
+  );
+}
+
+function MechanismSpotlight({
+  settings,
+  onChange,
+}: {
+  settings: LabSettings;
+  onChange: (patch: Partial<LabSettings>) => void;
+}) {
+  const hl = settings.level === "HL";
+
+  return (
+    <div className="mechanism-spotlight" aria-labelledby="mechanism-title">
+      <div className="mechanism-heading">
+        <div>
+          <p className="eyebrow">Mechanism spotlight</p>
+          <h3 id="mechanism-title">What cyanide and DNP actually do</h3>
+          <p>
+            Both interfere with the electron transport chain, but at different points. Switch to
+            HL and run each condition to see the effect on O₂, ATP and heat.
+          </p>
+        </div>
+        <span className="level-chip">{hl ? "HL extensions unlocked" : "HL extension preview"}</span>
+      </div>
+
+      <div className="mechanism-grid">
+        <article className={`mechanism-card mechanism-cyanide ${settings.condition === "cyanide" ? "active" : ""}`}>
+          <div className="mechanism-icon">
+            <CyanideIcon />
+          </div>
+          <div className="mechanism-copy">
+            <span className="mechanism-tag">Complex IV inhibitor</span>
+            <h4>Locks Complex IV.</h4>
+            <p>
+              Cyanide binds to cytochrome c oxidase, so electrons can no longer be passed to O₂.
+              The proton gradient collapses, ATP synthesis stops and O₂ uptake falls. Glycolysis
+              can still run, and fermentation may continue to release CO₂, but it yields only 2
+              ATP per glucose.
+            </p>
+            <div className="mechanism-effects">
+              <span>ETC stops</span>
+              <span>ATP ↓</span>
+              <span>O₂ uptake ↓</span>
+            </div>
+            <button
+              type="button"
+              className="mechanism-action"
+              disabled={!hl}
+              aria-pressed={settings.condition === "cyanide"}
+              onClick={() => onChange({ condition: settings.condition === "cyanide" ? "aerobic" : "cyanide" })}
+            >
+              {!hl
+                ? "Switch to HL to run"
+                : settings.condition === "cyanide"
+                  ? "Cyanide active · click to remove"
+                  : "Run with cyanide →"}
+            </button>
+          </div>
+        </article>
+
+        <article className={`mechanism-card mechanism-dnp ${settings.condition === "dnp" ? "active" : ""}`}>
+          <div className="mechanism-icon">
+            <DnpIcon />
+          </div>
+          <div className="mechanism-copy">
+            <span className="mechanism-tag">Proton uncoupler</span>
+            <h4>Punctures the proton gradient.</h4>
+            <p>
+              DNP carries H⁺ across the inner mitochondrial membrane, bypassing ATP synthase. The
+              gradient leaks, so the electron transport chain runs faster: O₂ uptake and heat
+              release rise while ATP synthesis falls. Energy is lost as heat instead of being
+              captured in ATP.
+            </p>
+            <div className="mechanism-effects">
+              <span>H⁺ leak</span>
+              <span>O₂ uptake ↑</span>
+              <span>Heat ↑</span>
+              <span>ATP ↓</span>
+            </div>
+            <button
+              type="button"
+              className="mechanism-action"
+              disabled={!hl}
+              aria-pressed={settings.condition === "dnp"}
+              onClick={() => onChange({ condition: settings.condition === "dnp" ? "aerobic" : "dnp" })}
+            >
+              {!hl
+                ? "Switch to HL to run"
+                : settings.condition === "dnp"
+                  ? "DNP active · click to remove"
+                  : "Run with DNP →"}
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -553,6 +684,7 @@ export function LabSection({
   onToggle,
   onReset,
   onSpeed,
+  onRecord,
 }: {
   settings: LabSettings;
   rates: Rates;
@@ -564,14 +696,15 @@ export function LabSection({
   onToggle: () => void;
   onReset: () => void;
   onSpeed: (speed: number) => void;
+  onRecord: () => void;
 }) {
   return (
     <section className="section lab-section" id="lab">
       <SectionHeading
-        index="01"
+        index="02"
         kicker="The lab bench"
         title="Set the conditions. Watch the data respond."
-        blurb="Every slider changes the model in real time. The respirometer measures O₂ uptake because KOH removes the CO₂ that is produced."
+        blurb="You have mapped the theory — now test it. Every slider changes the model in real time. The respirometer measures O₂ uptake because KOH removes the CO₂ that is produced."
         aside={
           <span className="live-badge">
             <span className="live-dot" /> Live model
@@ -594,9 +727,23 @@ export function LabSection({
             onSpeed={onSpeed}
           />
           <MetricCards rates={rates} samples={samples} />
+          <div className="record-strip">
+            <div className="record-copy">
+              <span className="record-icon" aria-hidden="true">＋</span>
+              <div>
+                <strong>Capture this run</strong>
+                <p>Save the current rates to your data table, then repeat for a reliable mean.</p>
+              </div>
+            </div>
+            <button type="button" className="btn btn-primary" onClick={onRecord}>
+              Record this run <span aria-hidden="true">→</span>
+            </button>
+          </div>
           <LiveChart samples={samples} />
         </div>
       </div>
+
+      <MechanismSpotlight settings={settings} onChange={onChange} />
 
       <div className="method-strip">
         <div className="method-step">

@@ -1,6 +1,8 @@
 # C1.2 Cell Respiration — an interactive IB Biology lab
 
-A bench-side simulation of **IB Diploma Programme Biology Topic C1.2 Cell Respiration**, written for the guide's first assessment in **2025**. Students set the temperature, substrate and organism, watch a KOH respirometer measure oxygen uptake, follow carbon through the mitochondrial pathway map, record repeats, export a CSV and diagnose hidden respiratory conditions.
+A bench-side simulation of **IB Diploma Programme Biology Topic C1.2 Cell Respiration**, written for the guide's first assessment in **2025**. The lesson follows a deliberate arc: a starter with learning objectives, a pathway map, a live respirometer experiment, data and IA work, practice, a quiz and a plenary exit ticket.
+
+Students set the temperature, substrate and organism, watch a KOH respirometer measure oxygen uptake, follow carbon through the mitochondrial pathway map, record repeats, export a CSV and diagnose hidden respiratory conditions. The header is a fluorescence micrograph of Indian Muntjac fibroblast cells, chosen for its striking actin, mitochondrial and nuclear signal.
 
 Built for **SL and HL**. SL students get the core ideas (ATP, aerobic versus anaerobic respiration, lactate versus ethanol, substrate comparisons and respirometry). HL students unlock glycolysis, the link reaction, the Krebs cycle, the electron transport chain, proton pumping, chemiosmosis and the terminal role of oxygen.
 
@@ -21,17 +23,35 @@ The project has no environment variables, database or external API. It is a stat
 
 | Area | What students do |
 | --- | --- |
+| **Starter and objectives** | Three What / Why / How cards frame the lesson, a 60-second warm-up reveals prior knowledge, and a seven-stop route previews the whole sequence. |
+| **Header** | A full-width microscopy banner with the lesson route, the big question, ATP/stage/variable stats and the image credit. |
 | **Respirometer** | Germinating peas or yeast sit above KOH in a water bath. The coloured manometer drop moves left as O₂ is consumed; a 0–100 mm scale and live readout show the distance travelled. |
 | **Controls** | Temperature 5–60 °C, substrate concentration 0–10 %, organism (peas or yeast), substrate (glucose, lipid or protein), and condition (aerobic, anaerobic, cyanide or DNP). |
 | **Live data** | Four metric cards and a rolling gas-exchange chart update continuously: O₂ uptake (µL min⁻¹), CO₂ production (µL min⁻¹), ATP synthesis (µmol min⁻¹) and heat released (mW). |
+| **Mechanism spotlight** | Two visible cards explain exactly what cyanide and DNP do. In HL, each card can switch the live model to that condition. |
 | **Pathway map** | A clickable, stylised mitochondrion. Glycolysis, the link reaction, the Krebs cycle and the ETC each open an IB-aligned panel with location, inputs, outputs, yield, SL overview and HL biochemistry. In HL, protons and electrons animate across the inner membrane and ATP synthase rotates. |
 | **Anaerobic routes** | Side-by-side cards for baker's yeast (pyruvate → ethanal → ethanol + CO₂) and human skeletal muscle (pyruvate → lactate), both regenerating NAD⁺. |
 | **Image atlas** | A labelled mitochondrion diagram, a fluorescence micrograph of living cells and a transmission electron micrograph of cristae, all with attribution. |
-| **Data and IA** | Record trials, get a sample mean and sample standard deviation for matching conditions, inspect the last eight rows (including heat) and export a CSV with every raw measurement. |
+| **Data and IA** | A “Record this run” button sits beside the live metrics, so data collection is next to the experiment. Record trials, get a sample mean and sample standard deviation for matching conditions, inspect the last eight rows (including heat) and export a CSV with every raw measurement. |
 | **Mystery challenge** | Six hidden conditions (normal, anaerobic, cyanide, DNP, cold shock and substrate depletion). Students read the four bars against the aerobic baseline and choose a diagnosis. |
 | **Quiz** | Five exam-style multiple-choice questions with explanations; SL and HL questions are mixed. |
+| **Plenary** | Four retrieval-practice exit questions with revealable model answers and a one-sentence big takeaway. |
 
 The type scale is built on a **22 px root font size**, with Fraunces for display, DM Sans for reading and DM Mono for data. The layout is responsive down to 320 px, with a swipeable pathway map on phones, and the giraffe credit at the bottom right is Ms. Joyce Ho's logo.
+
+## Lesson flow
+
+| Step | Section | Purpose |
+| --- | --- | --- |
+| 00 | Starter | What / Why / How objectives and a 60-second warm-up. |
+| 01 | Pathway map | Follow the carbon and electrons before running the experiment. |
+| 02 | Lab bench | Set conditions and watch the respirometer, metrics and chart respond. |
+| 03 | Data and IA | Record repeats, inspect the mean and SD, and export the CSV. |
+| 04 | Mystery challenge | Diagnose hidden conditions from the gas-exchange signature. |
+| 05 | Quiz | Check understanding with exam-style questions. |
+| 06 | Plenary | Retrieve the big ideas and leave with a one-sentence takeaway. |
+
+The header navigation and hero route link directly to these seven stops. Cyanide and DNP are previewed in SL and unlocked as runnable conditions in HL.
 
 ## IB C1.2 alignment
 
@@ -98,7 +118,7 @@ Known simplifications: the model does not simulate individual enzyme kinetics, p
 
 ```
 app/            layout, page, global styles, icon
-components/     site shell, lab, pathway, data, challenge
+components/     site shell, lesson starter/plenary, lab, pathway, data, challenge
 lib/            model.ts (simulation), content.ts (IB content)
 public/         images and the giraffe credit logo
 docs/           README screenshots
@@ -106,6 +126,7 @@ docs/           README screenshots
 
 ## Visual credits
 
+- **Header micrograph** — “Indian Muntjac fibroblast cells (24271618921)”, ZEISS Microscopy, Germany. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Indian_Muntjac_fibroblast_cells_(24271618921).jpg), CC BY 2.0. Cropped and toned for the banner.
 - **Fluorescence micrograph** — “MEF cell mitochondria 2”, Institute of Molecular Medicine I, University Hospital Düsseldorf. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEF_cell_mitochondria_2.jpg), CC BY 4.0.
 - **Transmission electron micrograph** — “Mitochondria, mammalian lung”, Louisa Howard, Dartmouth College. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg), public domain. The archival annotation band was cropped for display.
 - **Mitochondrion diagram** — “Animal mitochondrion diagram en”, LadyofHats. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg), public domain.

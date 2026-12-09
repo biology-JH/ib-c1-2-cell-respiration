@@ -65,7 +65,7 @@ export function DataSection({
         index="03"
         kicker="Data & internal assessment"
         title="Repeat. Average. Export."
-        blurb="Each trial adds a small random variation, just like a real measurement. Collect repeats under identical conditions to calculate a mean and standard deviation."
+        blurb="Every run you record at the lab bench lands here. Repeat under identical conditions, calculate a mean and standard deviation, and export the CSV for your IA graphs."
         aside={
           <button type="button" className="btn btn-primary" onClick={onRecord}>
             + Record trial

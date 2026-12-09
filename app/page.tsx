@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { DataSection } from "@/components/data";
 import { MysteryChallenge, Quiz } from "@/components/challenge";
 import { LabSection } from "@/components/lab";
+import { PlenarySection, StarterSection } from "@/components/lesson";
 import { PathwaySection } from "@/components/pathway";
 import { Hero, SiteFooter, SiteHeader } from "@/components/site";
 import {
@@ -160,6 +161,8 @@ export default function Page() {
       <SiteHeader level={level} onLevelChange={changeLevel} />
       <main>
         <Hero level={level} />
+        <StarterSection />
+        <PathwaySection level={level} />
         <LabSection
           settings={settings}
           rates={rates}
@@ -174,8 +177,8 @@ export default function Page() {
             setSamples(initialSamples(rates));
           }}
           onSpeed={setSpeed}
+          onRecord={recordTrial}
         />
-        <PathwaySection level={level} />
         <DataSection
           settings={settings}
           rates={rates}
@@ -186,6 +189,7 @@ export default function Page() {
         />
         <MysteryChallenge />
         <Quiz />
+        <PlenarySection />
       </main>
       <SiteFooter />
       {toast ? (
